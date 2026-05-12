@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InterCursos Arena</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="brand-text">
+            <strong>InterCursos</strong>
+            <small>Arena</small>
+          </div>
+          <button class="sidebar-toggle" id="toggleSidebar" type="button" title="Recolher menu" aria-label="Recolher menu">
+            <span aria-hidden="true">‹</span>
+          </button>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Navegação principal">
+          <button class="nav-tab active" type="button" data-view="home" data-roles="guest,athlete,sportsDirector,organizer" title="Home">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span class="nav-label">Home</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="perfil" data-roles="athlete,sportsDirector,organizer" title="Perfil">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M6 21c1.3-4 3.3-6 6-6s4.7 2 6 6"></path>
+                <path d="M17 4l2 2"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Perfil</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="painel" data-roles="sportsDirector,organizer" title="Painel">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span class="nav-label">Painel</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="atleticas" data-roles="organizer" title="Atléticas">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M6 21V4"></path>
+                <path d="M7 4h10l-1.5 3L17 10H7"></path>
+                <path d="M6 21h9"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Atléticas</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="atletas" data-roles="athlete,sportsDirector,organizer" title="Atletas">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="12" cy="7" r="3.5"></circle>
+                <path d="M5 20c1.4-4 3.7-6 7-6s5.6 2 7 6"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Atletas</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="times" data-roles="sportsDirector,organizer" title="Times">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="8" cy="8" r="3"></circle>
+                <circle cx="16" cy="8" r="3"></circle>
+                <path d="M3.5 20c.9-3.4 2.4-5 4.5-5s3.6 1.6 4.5 5"></path>
+                <path d="M11.5 20c.9-3.4 2.4-5 4.5-5s3.6 1.6 4.5 5"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Times</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="campeonatos" data-roles="sportsDirector,organizer" title="Campeonato">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M8 4h8v3c0 4-1.6 6.5-4 7.4C9.6 13.5 8 11 8 7V4Z"></path>
+                <path d="M8 6H4c0 3.3 1.7 5.3 5 5.8"></path>
+                <path d="M16 6h4c0 3.3-1.7 5.3-5 5.8"></path>
+                <path d="M12 14v4"></path>
+                <path d="M8 20h8"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Campeonato</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="sorteio" data-roles="organizer" title="Sorteio">
+            <span class="nav-icon" aria-hidden="true">⇄</span>
+            <span class="nav-label">Sorteio</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-actions">
+          <button class="ghost-button" id="logoutRole" type="button" title="Sair do perfil">
+            <span class="action-icon" aria-hidden="true">↪</span>
+            <span class="action-label">Sair do perfil</span>
+          </button>
+          <button class="ghost-button" id="seedData" type="button" title="Carregar exemplo">
+            <span class="action-icon" aria-hidden="true">↺</span>
+            <span class="action-label">Carregar exemplo</span>
+          </button>
+          <button class="ghost-button danger" id="clearData" type="button" title="Limpar dados">
+            <span class="action-icon" aria-hidden="true">×</span>
+            <span class="action-label">Limpar dados</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Plataforma de gestão esportiva</p>
+            <h1 id="pageTitle">Painel do campeonato</h1>
+          </div>
+          <div class="status-pill">
+            <span class="status-avatar" id="currentUserAvatar" aria-hidden="true">?</span>
+            <div class="status-copy">
+              <strong id="currentUserLabel">Visitante</strong>
+              <small id="roleLabel">Visitante</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="view active" id="home" aria-labelledby="home-title">
+          <div class="home-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">InterCursos Arena</p>
+              <h2 id="home-title">Intercursos da faculdade, do cadastro à final</h2>
+              <p>
+                Organize inscrições, confirme atletas, publique editais, acompanhe modalidades
+                e gere sorteios de grupos em um só ambiente.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-button" type="button" data-auth-role="athlete">Atleta</button>
+                <button class="secondary-button" type="button" data-auth-role="sportsDirector">Diretor</button>
+                <button class="secondary-button" type="button" data-auth-role="organizer">Organizador</button>
+              </div>
+            </div>
+            <div class="hero-board" aria-hidden="true">
+              <div class="field-line"></div>
+              <div class="field-circle"></div>
+              <span class="score-card">Grupos</span>
+              <span class="score-card alt">Times</span>
+            </div>
+          </div>
+
+          <div class="role-grid">
+            <article class="role-card">
+              <span class="role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <circle cx="12" cy="7" r="3.5"></circle>
+                  <path d="M5 20c1.4-4 3.7-6 7-6s5.6 2 7 6"></path>
+                </svg>
+              </span>
+              <h3>Atleta</h3>
+              <p>Realiza seu cadastro com matrícula e confirma ou recusa convites para jogar por um time.</p>
+            </article>
+            <article class="role-card">
+              <span class="role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <circle cx="8" cy="8" r="3"></circle>
+                  <circle cx="16" cy="8" r="3"></circle>
+                  <path d="M3.5 20c.9-3.4 2.4-5 4.5-5s3.6 1.6 4.5 5"></path>
+                  <path d="M11.5 20c.9-3.4 2.4-5 4.5-5s3.6 1.6 4.5 5"></path>
+                </svg>
+              </span>
+              <h3>Diretor de Esportes</h3>
+              <p>Cadastra times e convida atletas pela matrícula, conferindo os dados do aluno antes do convite.</p>
+            </article>
+            <article class="role-card">
+              <span class="role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M8 4h8v3c0 4-1.6 6.5-4 7.4C9.6 13.5 8 11 8 7V4Z"></path>
+                  <path d="M8 6H4c0 3.3 1.7 5.3 5 5.8"></path>
+                  <path d="M16 6h4c0 3.3-1.7 5.3-5 5.8"></path>
+                  <path d="M12 14v4"></path>
+                  <path d="M8 20h8"></path>
+                </svg>
+              </span>
+              <h3>Organizador</h3>
+              <p>Cria campeonatos, define modalidades, anexa o edital e gerencia sorteio e informações oficiais.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="auth" data-roles="guest" aria-labelledby="auth-title">
+          <div class="auth-layout">
+            <section class="panel auth-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="auth-title">Entrar na plataforma</h2>
+                  <p id="authSubtitle">Use sua conta para acessar as permissões do perfil escolhido.</p>
+                </div>
+              </div>
+
+                <div class="segmented-control" aria-label="Modo de acesso">
+                <button class="active" type="button" data-auth-mode="login">Entrar</button>
+                <button type="button" data-auth-mode="register">Cadastrar</button>
+              </div>
+
+              <form class="form-panel auth-form active" id="loginForm">
+                <label>
+                  E-mail
+                  <input name="email" required placeholder="seu@email.com" />
+                </label>
+                <label>
+                  Senha
+                  <input name="password" type="password" required placeholder="Digite sua senha" />
+                </label>
+                <button class="primary-button" type="submit">Entrar</button>
+              </form>
+
+              <form class="form-panel auth-form" id="registerForm">
+                <button class="profile-photo-preview auth-photo-preview athlete-auth-field" id="registerProfilePreview" type="button" aria-label="Adicionar foto de perfil">
+                  <div class="profile-photo-frame">?</div>
+                  <strong>Foto de perfil</strong>
+                  <span>Adicionar foto</span>
+                </button>
+                <label>
+                  Nome completo
+                  <input name="name" required placeholder="Seu nome" />
+                </label>
+                <div class="form-row">
+                  <label>
+                    E-mail
+                    <input name="email" required placeholder="seu@email.com" />
+                  </label>
+                  <label>
+                    Senha
+                    <input name="password" type="password" required placeholder="Crie uma senha" />
+                  </label>
+                </div>
+                <div class="form-row register-course-row">
+                  <label class="register-course-field">
+                    Curso ou setor
+                    <input name="course" placeholder="Ex.: Engenharia ou Atlética" />
+                  </label>
+                  <label class="athlete-auth-field">
+                    Matrícula
+                    <input name="registration" placeholder="Ex.: 20261234" />
+                  </label>
+                </div>
+                <div class="form-row single-field athlete-auth-field">
+                  <label>
+                    CPF
+                    <input name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" />
+                  </label>
+                </div>
+                <div class="form-row athlete-auth-field">
+                  <label>
+                    Telefone/WhatsApp
+                    <input name="phone" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" />
+                  </label>
+                  <label>
+                    Data de nascimento
+                    <input name="birthDate" type="date" />
+                  </label>
+                </div>
+                <div class="form-row athlete-auth-field">
+                  <label>
+                    Gênero/sexo
+                    <select name="gender">
+                      <option value="">Selecione</option>
+                      <option>Masculino</option>
+                      <option>Feminino</option>
+                      <option>Outros</option>
+                    </select>
+                  </label>
+                  <label>
+                    Período/Semestre
+                    <select name="semester">
+                      <option value="">Selecione</option>
+                      <option>1º semestre</option>
+                      <option>2º semestre</option>
+                      <option>3º semestre</option>
+                      <option>4º semestre</option>
+                      <option>5º semestre</option>
+                      <option>6º semestre</option>
+                      <option>7º semestre</option>
+                      <option>8º semestre</option>
+                      <option>9º semestre</option>
+                      <option>10º semestre</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row athlete-auth-field">
+                  <label>
+                    Modalidades de interesse
+                    <select name="sports" multiple size="4"></select>
+                  </label>
+                  <label class="hidden-file-field">
+                    Foto de perfil
+                    <input name="profileImage" type="file" accept="image/*" hidden />
+                  </label>
+                </div>
+                <label class="check-row athlete-auth-field">
+                  <input name="acceptedTerms" type="checkbox" value="yes" />
+                  <span>Aceito o regulamento do campeonato e o termo de responsabilidade.</span>
+                </label>
+                <button class="primary-button" type="submit">Cadastrar e entrar</button>
+              </form>
+            </section>
+
+            <aside class="panel auth-summary">
+              <span class="tag blue" id="authRoleTag">Perfil</span>
+              <h2 id="authRoleTitle">Selecione um perfil</h2>
+              <p id="authRoleDescription">Cada login libera uma área diferente da plataforma.</p>
+              <div class="stack-list">
+                <div class="stack-item">
+                  <strong>Atleta</strong>
+                  <span>Cadastro e aceite de convites</span>
+                </div>
+                <div class="stack-item">
+                  <strong>Diretor</strong>
+                  <span>Times e convites por matrícula</span>
+                </div>
+                <div class="stack-item">
+                  <strong>Organizador</strong>
+                  <span>Campeonatos, edital e sorteio</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="painel" data-roles="sportsDirector,organizer" aria-labelledby="painel-title">
+          <div class="dashboard-grid">
+            <article class="metric-card">
+              <span id="metricAthletesLabel">Atletas</span>
+              <strong id="metricAthletes">0</strong>
+            </article>
+            <article class="metric-card">
+              <span id="metricTeamsLabel">Times</span>
+              <strong id="metricTeams">0</strong>
+            </article>
+            <article class="metric-card">
+              <span id="metricChampionshipsLabel">Campeonatos</span>
+              <strong id="metricChampionships">0</strong>
+            </article>
+            <article class="metric-card">
+              <span id="metricSportsLabel">Modalidades</span>
+              <strong id="metricSports">0</strong>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h2 id="painel-title">Resumo de inscrições</h2>
+                  <p id="sportBarsDescription">Times inscritos por modalidade</p>
+                </div>
+              </div>
+              <div class="sport-bars" id="sportBars"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="pendingDrawsTitle">Próximos sorteios</h2>
+                  <p id="pendingDrawsDescription">Campeonatos aguardando grupos</p>
+                </div>
+              </div>
+              <div class="stack-list" id="pendingDraws"></div>
+            </section>
+
+          </div>
+        </section>
+
+        <section class="view" id="atleticas" data-roles="organizer" aria-labelledby="atleticas-title">
+          <div class="content-grid">
+            <section class="panel form-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="atleticas-title">Atléticas participantes</h2>
+                  <p>Cadastro, Diretor de Esportes e vínculo de acesso</p>
+                </div>
+              </div>
+              <form class="compact-form" id="athleticForm">
+                <label>
+                  Nome da atlética
+                  <input name="name" required placeholder="Ex.: Atlética Engenharia" />
+                </label>
+                <label>
+                  Curso vinculado
+                  <input name="course" required placeholder="Ex.: Engenharia" />
+                </label>
+                <fieldset class="coach-fieldset">
+                  <legend>Diretor de Esportes</legend>
+                  <label>
+                    Nome completo
+                    <input name="directorName" required placeholder="Nome do diretor" />
+                  </label>
+                  <label>
+                    E-mail de login
+                    <input name="directorEmail" type="email" required placeholder="diretor@faculdade.edu" />
+                  </label>
+                  <div class="form-row">
+                    <label>
+                      Senha inicial
+                      <input name="directorPassword" type="password" placeholder="Obrigatória no novo cadastro" />
+                    </label>
+                    <label>
+                      Contato
+                      <input name="directorContact" placeholder="Telefone ou WhatsApp" />
+                    </label>
+                  </div>
+                </fieldset>
+                <div class="form-actions-row">
+                  <button class="primary-button" type="submit">Cadastrar atlética</button>
+                  <button class="secondary-button" id="resetAthleticForm" type="button" hidden>Cancelar edição</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel athletic-list-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Atléticas cadastradas</h2>
+                  <p>Diretores, cursos e vínculos já criados</p>
+                </div>
+              </div>
+              <div class="stack-list athletic-list" id="athleticList"></div>
+            </section>
+
+          </div>
+        </section>
+
+        <section class="view" id="atletas" data-roles="athlete,sportsDirector,organizer" aria-labelledby="atletas-title">
+          <div class="content-grid">
+            <form class="panel form-panel legacy-athlete-form" id="athleteForm" hidden>
+              <div class="panel-header">
+                <div>
+                  <h2 id="atletas-title">Cadastrar atleta</h2>
+                  <p>Dados acadêmicos e esportivos</p>
+                </div>
+              </div>
+              <label>
+                Nome completo
+                <input name="name" required placeholder="Ex.: Ana Ribeiro" />
+              </label>
+              <div class="form-row">
+                <label>
+                  Curso
+                  <input name="course" required placeholder="Ex.: Engenharia" />
+                </label>
+                <label>
+                  Matrícula
+                  <input name="registration" required placeholder="Ex.: 20261234" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label>
+                  Contato
+                  <input name="contact" placeholder="Telefone ou e-mail" />
+                </label>
+                <label>
+                  Modalidade principal
+                  <select name="sport" required></select>
+                </label>
+              </div>
+              <button class="primary-button" type="submit">Cadastrar atleta</button>
+            </form>
+
+            <section class="panel wide staff-only">
+              <div class="panel-header">
+                <div>
+                  <h2>Atletas cadastrados</h2>
+                  <p id="athleteCountLabel">0 registros</p>
+                </div>
+                <div class="filter-row">
+                  <input class="search-input" id="athleteSearch" placeholder="Buscar atleta" />
+                </div>
+              </div>
+              <div class="admin-athlete-summary" id="athleteAdminSummary"></div>
+              <div class="athlete-card-grid" id="athleteCards"></div>
+            </section>
+
+            <section class="panel wide athlete-only">
+              <div class="panel-header">
+                <div>
+                  <h2>Conta do atleta</h2>
+                  <p>Confirmação de inscrições indicadas pelo responsável do time</p>
+                </div>
+              </div>
+              <form class="inline-form" id="athleteAccountForm">
+                <label>
+                  Matrícula
+                  <input name="registration" required placeholder="Digite sua matrícula" />
+                </label>
+                <button class="primary-button" type="submit">Consultar inscrições</button>
+              </form>
+              <div class="confirmation-list" id="confirmationList"></div>
+            </section>
+
+          </div>
+        </section>
+
+        <section class="view" id="perfil" data-roles="athlete,sportsDirector,organizer" aria-labelledby="perfil-title">
+          <div class="profile-layout account-profile">
+            <section class="panel profile-card-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="perfil-title">Meu perfil</h2>
+                  <p>Dados de acesso, contato e foto do usuário</p>
+                </div>
+              </div>
+              <button class="profile-photo-preview account-photo-preview" id="directorProfilePreview" type="button" aria-label="Alterar foto de perfil">
+                <div class="profile-photo-frame">?</div>
+                <strong>Foto de perfil</strong>
+                <span>Adicionar foto</span>
+              </button>
+              <form class="profile-form" id="directorProfileForm">
+                <label>
+                  Nome completo
+                  <input name="name" required placeholder="Nome do diretor" />
+                </label>
+                <label>
+                  E-mail de login
+                  <input name="email" type="email" required placeholder="diretor@faculdade.edu" />
+                </label>
+                <label>
+                  Celular/WhatsApp
+                  <input name="contact" type="tel" placeholder="(00) 00000-0000" />
+                </label>
+                <label>
+                  Curso/atlética
+                  <input name="course" readonly />
+                </label>
+                <label class="full-field hidden-file-field">
+                  Foto de perfil
+                  <input name="profileImage" type="file" accept="image/*" hidden />
+                </label>
+                <label>
+                  Nova senha
+                  <input name="password" type="password" placeholder="Opcional" />
+                </label>
+                <label>
+                  Confirmar nova senha
+                  <input name="passwordConfirmation" type="password" placeholder="Repita a senha" />
+                </label>
+                <button class="primary-button full-field" type="submit">Salvar perfil</button>
+              </form>
+            </section>
+
+            <section class="panel profile-side-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Escopo de acesso</h2>
+                  <p>Permissões e dados visíveis para este perfil</p>
+                </div>
+              </div>
+              <div class="profile-summary-list" id="directorProfileSummary"></div>
+            </section>
+          </div>
+
+          <div class="profile-layout athlete-only">
+            <section class="panel profile-card-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Meu perfil</h2>
+                  <p>Dados do atleta, foto, contato e segurança</p>
+                </div>
+              </div>
+              <form class="profile-form" id="athleteProfileForm">
+                <button class="profile-photo-preview athlete-photo-preview" id="athleteProfilePreview" type="button" aria-label="Alterar foto de perfil">
+                  <div class="profile-photo-frame">?</div>
+                  <strong>Foto de perfil</strong>
+                  <span>Alterar foto</span>
+                </button>
+                <label>
+                  Celular/WhatsApp
+                  <input name="phone" type="tel" placeholder="(00) 00000-0000" />
+                </label>
+                <label>
+                  E-mail
+                  <input name="email" type="email" placeholder="seu@email.com" />
+                </label>
+                <label>
+                  Semestre
+                  <select name="semester">
+                    <option value="">Selecione</option>
+                    <option>1º semestre</option>
+                    <option>2º semestre</option>
+                    <option>3º semestre</option>
+                    <option>4º semestre</option>
+                    <option>5º semestre</option>
+                    <option>6º semestre</option>
+                    <option>7º semestre</option>
+                    <option>8º semestre</option>
+                    <option>9º semestre</option>
+                    <option>10º semestre</option>
+                  </select>
+                </label>
+                <label>
+                  Tipo sanguíneo
+                  <select name="bloodType">
+                    <option value="">Não informado</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                </label>
+                <label>
+                  Altura
+                  <input name="height" placeholder="Ex.: 1,72 m" />
+                </label>
+                <label>
+                  Peso
+                  <input name="weight" placeholder="Ex.: 68 kg" />
+                </label>
+                <label>
+                  Nova senha
+                  <input name="password" type="password" placeholder="Opcional" />
+                </label>
+                <label>
+                  Confirmar nova senha
+                  <input name="passwordConfirmation" type="password" placeholder="Repita a senha" />
+                </label>
+                <label class="hidden-file-field">
+                  Foto de perfil
+                  <input name="profileImage" type="file" accept="image/*" hidden />
+                </label>
+                <label class="full-field">
+                  Alergias
+                  <input name="allergies" placeholder="Informe alergias relevantes" />
+                </label>
+                <label class="full-field">
+                  Contato de emergência
+                  <input name="emergencyContact" placeholder="Nome e telefone" />
+                </label>
+                <button class="primary-button full-field" type="submit">Salvar perfil</button>
+              </form>
+            </section>
+
+            <section class="panel profile-side-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Carteirinha digital</h2>
+                  <p>Identificação rápida para entrada nos jogos</p>
+                </div>
+              </div>
+              <div id="digitalCard"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Meus times e modalidades</h2>
+                  <p>Participações vinculadas à sua matrícula</p>
+                </div>
+              </div>
+              <div class="athlete-team-list" id="athleteTeamList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Documentos</h2>
+                  <p>Envio de RG, comprovante e arquivos para validação</p>
+                </div>
+              </div>
+              <form class="document-form" id="athleteDocumentForm">
+                <label>
+                  Tipo de documento
+                  <select name="type" required>
+                    <option value="rg">RG</option>
+                    <option value="enrollmentProof">Comprovante de matrícula</option>
+                    <option value="studentCard">Carteirinha</option>
+                    <option value="other">Outro documento</option>
+                  </select>
+                </label>
+                <label>
+                  Arquivo
+                  <input name="document" type="file" required />
+                </label>
+                <button class="primary-button" type="submit">Enviar documento</button>
+              </form>
+              <div class="document-list" id="athleteDocumentList"></div>
+            </section>
+
+            <section class="panel profile-wide-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Histórico do atleta</h2>
+                  <p>Participações, estatísticas e registros esportivos</p>
+                </div>
+              </div>
+              <div class="history-list" id="athleteHistoryList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="times" data-roles="sportsDirector,organizer" aria-labelledby="times-title">
+          <div class="content-grid">
+            <form class="panel form-panel director-only" id="teamForm">
+              <div class="panel-header">
+                <div>
+                  <h2 id="times-title">Inscrever time</h2>
+                  <p>Técnico, modalidade e indicações por matrícula</p>
+                </div>
+              </div>
+              <label>
+                Nome do time
+                <input name="name" required placeholder="Ex.: Direito FC" />
+              </label>
+              <div class="form-row">
+                <label>
+                  Curso
+                  <input name="course" required placeholder="Ex.: Direito" />
+                </label>
+                <label>
+                  Técnico
+                  <input name="manager" required placeholder="Nome do representante" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label>
+                  Modalidade
+                  <select name="sport" required></select>
+                </label>
+                <label>
+                  Campeonato
+                  <select name="championshipId" required></select>
+                </label>
+              </div>
+              <label>
+                Buscar atleta por matrícula ou nome
+                <div class="lookup-row">
+                  <input id="athleteLookupRegistration" placeholder="Ex.: 20260011 ou Bruno Lima" />
+                  <button class="secondary-button" id="addInvite" type="button">Convidar</button>
+                </div>
+              </label>
+              <div class="lookup-result" id="athleteLookupResult"></div>
+              <label>
+                Matrículas convidadas (2 a 15 atletas)
+                <textarea name="registrations" rows="5" required readonly placeholder="Use a busca acima para adicionar atletas"></textarea>
+              </label>
+              <button class="primary-button" type="submit">Inscrever time</button>
+            </form>
+
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h2>Times inscritos</h2>
+                  <p id="teamCountLabel">0 inscrições</p>
+                </div>
+                <div class="filter-row">
+                  <select class="search-input" id="teamCourseFilter" aria-label="Filtrar por curso"></select>
+                  <select class="search-input" id="teamSportFilter" aria-label="Filtrar por modalidade"></select>
+                </div>
+              </div>
+              <div class="team-grid" id="teamGrid"></div>
+            </section>
+          </div>
+        </section>
+
+        <div id="teamFormParking" hidden></div>
+
+        <section class="view" id="campeonatos" data-roles="sportsDirector,organizer" aria-labelledby="campeonatos-title">
+          <div class="content-grid">
+            <form class="panel form-panel committee-only" id="championshipForm">
+              <div class="panel-header">
+                <div>
+                  <h2 id="campeonatos-title">Criar campeonato</h2>
+                  <p>Temporada, modalidades e regras</p>
+                </div>
+              </div>
+              <label>
+                Nome do campeonato
+                <input name="name" required placeholder="Ex.: InterCursos 2026.1" />
+              </label>
+              <div class="form-row">
+                <label>
+                  Data de início
+                  <input name="startDate" type="date" required />
+                </label>
+                <label>
+                  Limite das inscrições
+                  <input name="registrationDeadline" type="date" required />
+                </label>
+              </div>
+              <div class="form-row single-field">
+                <label>
+                  Times por grupo
+                  <input name="groupSize" type="number" min="2" max="6" value="4" required />
+                </label>
+              </div>
+              <label>
+                Modalidades do campeonato
+                <textarea name="sports" rows="4" required placeholder="Ex.: Futsal, Vôlei, Natação, Truco"></textarea>
+              </label>
+              <label>
+                Edital com normas e regras
+                <input name="notice" type="file" accept=".pdf,.doc,.docx,.txt,image/*" />
+              </label>
+              <button class="primary-button" type="submit">Criar campeonato</button>
+            </form>
+
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h2>Campeonatos criados</h2>
+                  <p id="championshipCountLabel">0 eventos</p>
+                </div>
+              </div>
+              <div class="championship-list" id="championshipList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="sorteio" data-roles="organizer" aria-labelledby="sorteio-title">
+          <div class="panel draw-controls">
+            <div class="panel-header">
+              <div>
+                <h2 id="sorteio-title">Sorteio e chaveamento</h2>
+                <p>Grupos, jogos e fase eliminatória</p>
+              </div>
+            </div>
+            <div class="draw-form">
+              <label>
+                Campeonato
+                <select id="drawChampionship"></select>
+              </label>
+              <label>
+                Modalidade
+                <select id="drawSport"></select>
+              </label>
+              <button class="primary-button" id="runDraw" type="button">Sortear grupos</button>
+            </div>
+          </div>
+
+          <div class="draw-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Grupos</h2>
+                  <p id="drawStatus">Nenhum sorteio realizado</p>
+                </div>
+              </div>
+              <div class="groups-grid" id="groupsGrid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Jogos da fase de grupos</h2>
+                  <p>Confrontos gerados automaticamente</p>
+                </div>
+              </div>
+              <div class="match-list" id="matchList"></div>
+            </section>
+
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h2>Chave eliminatória</h2>
+                  <p id="bracketStatus">Disponível após a fase de grupos</p>
+                </div>
+                <button class="primary-button" id="generateBracket" type="button">Gerar mata-mata</button>
+              </div>
+              <div class="bracket" id="bracket"></div>
+            </section>
+
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h2>Classificação</h2>
+                  <p>Pontos, vitórias, saldo e pontos feitos</p>
+                </div>
+              </div>
+              <div class="standings-grid" id="standingsGrid"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <div class="empty-state">
+        <strong>Nada por aqui ainda</strong>
+        <span>Os registros aparecem assim que forem criados.</span>
+      </div>
+    </template>
+
+    <div class="modal-backdrop" id="detailModal" hidden>
+      <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+        <header>
+          <div>
+            <span class="tag blue" id="detailModalTag">Detalhes</span>
+            <h2 id="detailModalTitle">Ficha</h2>
+          </div>
+          <button class="icon-button" type="button" id="closeDetailModal" title="Fechar">×</button>
+        </header>
+        <div class="detail-modal-body" id="detailModalBody"></div>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
